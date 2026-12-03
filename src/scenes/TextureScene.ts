@@ -1,5 +1,12 @@
 import type p5 from "p5";
-import { BACKGROUND, CAMERA, PALETTE, TEXTURE_SCALE } from "../config";
+import {
+  BACKGROUND,
+  CAMERA,
+  INITIAL_PATTERN,
+  PALETTE,
+  PATTERNS,
+  TEXTURE_SCALE,
+} from "../config";
 import { inverseRigid, lookAt, type Mat4, perspective } from "../core/mat4";
 import { degToRad } from "../core/math";
 import type { Scene } from "../core/Scene";
@@ -51,6 +58,7 @@ export class TextureScene implements Scene {
 
   #setTextureUniforms(): void {
     this.#shader.setUniform("uProjection", [...this.#projection]);
+    this.#shader.setUniform("uPattern", PATTERNS.indexOf(INITIAL_PATTERN));
     this.#shader.setUniform("uScale", TEXTURE_SCALE);
     this.#shader.setUniform("uDark", [...PALETTE.dark]);
     this.#shader.setUniform("uLight", [...PALETTE.light]);

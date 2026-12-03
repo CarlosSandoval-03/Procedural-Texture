@@ -14,6 +14,12 @@ export const PALETTE = {
   light: [0.96, 0.86, 0.62],
 } as const;
 
+// In the order the shader numbers them in uPattern.
+export const PATTERNS = ["checker", "stripes", "marble"] as const;
+export type Pattern = (typeof PATTERNS)[number];
+
+export const INITIAL_PATTERN: Pattern = "marble";
+
 // How many times the pattern repeats across a face.
 export const TEXTURE_SCALE = 4;
 
