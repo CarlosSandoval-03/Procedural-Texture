@@ -6,6 +6,7 @@ import {
   type Mat4,
   multiply,
   perspective,
+  scaling,
   translation,
   xRotation,
   yRotation,
@@ -52,6 +53,16 @@ describe("multiply", () => {
       x: 5,
       y: 0,
       z: -1,
+    });
+  });
+});
+
+describe("scaling", () => {
+  it("scales a point the same way on every axis", () => {
+    expectPointCloseTo(project(scaling(2), { x: 1, y: -2, z: 3 }), {
+      x: 2,
+      y: -4,
+      z: 6,
     });
   });
 });

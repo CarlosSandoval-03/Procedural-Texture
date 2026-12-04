@@ -41,6 +41,17 @@ export function translation(offset: Vec3): Mat4 {
   ];
 }
 
+export function scaling(factor: number): Mat4 {
+  const k = factor;
+  // prettier-ignore
+  return [
+    k, 0, 0, 0,
+    0, k, 0, 0,
+    0, 0, k, 0,
+    0, 0, 0, 1,
+  ];
+}
+
 export function xRotation(radians: number): Mat4 {
   const c = Math.cos(radians);
   const s = Math.sin(radians);
