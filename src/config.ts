@@ -20,8 +20,15 @@ export type Pattern = (typeof PATTERNS)[number];
 
 export const INITIAL_PATTERN: Pattern = "marble";
 
-// How many times the pattern repeats across a face.
-export const TEXTURE_SCALE = 4;
+// How many times the pattern repeats across a face. Whole steps keep the
+// checkerboard's cells whole where two faces meet.
+export const TEXTURE_SCALE = {
+  initial: 4,
+  min: 1,
+  max: 12,
+  step: 1,
+  decimals: 0,
+} as const;
 
 export const CAMERA = {
   position: { x: 0, y: 0, z: 2.5 },

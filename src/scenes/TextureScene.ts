@@ -12,16 +12,21 @@ import { degToRad } from "../core/math";
 import type { Scene } from "../core/Scene";
 import { Cube } from "../entities/Cube";
 import { buildCubeGeometry } from "../entities/cubeGeometry";
+import { TextureControls } from "../ui/TextureControls";
 import textureFragment from "../shaders/texture.frag?raw";
 import textureVertex from "../shaders/texture.vert?raw";
 
 // One spinning cube whose faces are painted by the shader, with no image
-// behind them. The camera and the projection are this scene's own matrices,
-// not p5's, so the shader sees exactly the space it is written for.
+// behind them, and a panel to pick the pattern and its scale. The camera and
+// the projection are this scene's own matrices, not p5's, so the shader sees
+// exactly the space it is written for.
 export class TextureScene implements Scene {
   readonly #shader: p5.Shader;
   readonly #cube: Cube;
   #projection: Mat4;
+  // Only between enter() and exit(); without them the texture keeps its
+  // defaults.
+  #controls: TextureControls | undefined;
 
   constructor(p: p5) {
     this.#shader = p.createShader(textureVertex, textureFragment);
@@ -33,7 +38,9 @@ export class TextureScene implements Scene {
     this.#projection = projectionFor(p.width, p.height);
   }
 
-  enter(): void {}
+  enter(p: p5): void {
+    this.#controls = new TextureControls(p);
+  }
 
   update(elapsedSeconds: number): void {
     this.#cube.update(elapsedSeconds);
@@ -54,12 +61,21 @@ export class TextureScene implements Scene {
     this.#cube.draw(p);
   }
 
-  exit(): void {}
+  exit(): void {
+    this.#controls?.remove();
+    this.#controls = undefined;
+  }
 
   #setTextureUniforms(): void {
     this.#shader.setUniform("uProjection", [...this.#projection]);
-    this.#shader.setUniform("uPattern", PATTERNS.indexOf(INITIAL_PATTERN));
-    this.#shader.setUniform("uScale", TEXTURE_SCALE);
+    this.#shader.setUniform(
+      "uPattern",
+      this.#controls?.patternIndex ?? PATTERNS.indexOf(INITIAL_PATTERN),
+    );
+    this.#shader.setUniform(
+      "uScale",
+      this.#controls?.scale ?? TEXTURE_SCALE.initial,
+    );
     this.#shader.setUniform("uDark", [...PALETTE.dark]);
     this.#shader.setUniform("uLight", [...PALETTE.light]);
   }

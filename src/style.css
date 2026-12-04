@@ -12,3 +12,39 @@ body {
   width: 100%;
   height: 100%;
 }
+
+.texture-controls {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.2em;
+  font-family: monospace;
+  font-size: medium;
+  color: #eee;
+  opacity: 0.8;
+  /* A dark halo keeps the text readable over the light parts of the cube. */
+  text-shadow:
+    -1px -1px 0 #000,
+    1px -1px 0 #000,
+    -1px 1px 0 #000,
+    1px 1px 0 #000;
+}
+
+.control {
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+}
+
+.control input,
+.control select {
+  width: 120px;
+}
+
+.slider-value {
+  min-width: 2em;
+  font-variant-numeric: tabular-nums;
+}
