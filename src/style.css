@@ -3,7 +3,7 @@ body {
   margin: 0;
   height: 100%;
   overflow: hidden;
-  background: #1f1f24;
+  background: #0a2438;
 }
 
 #scene,
@@ -39,8 +39,7 @@ body {
   gap: 0.3em;
 }
 
-.control input,
-.control select {
+.control input {
   width: 120px;
 }
 

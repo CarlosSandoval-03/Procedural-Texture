@@ -7,32 +7,17 @@ precision mediump float;
 
 varying vec2 vTexCoord;
 
-// Which pattern to paint, as its index in PATTERNS in config.ts.
-uniform int uPattern;
-// How many times the pattern repeats across a face.
+// How many cells of spots fit across the texture coordinates.
 uniform float uScale;
 uniform vec3 uDark;
 uniform vec3 uLight;
 
-const int CHECKER = 0;
-const int STRIPES = 1;
-const int MARBLE = 2;
-
-const float PI = 3.14159265;
-// How far the noise bends the marble's veins.
-const float TURBULENCE = 4.0;
-const int OCTAVES = 5;
-
-// 0 and 1 by turns, from each cell to the next, in x and in y.
-float checker(vec2 point) {
-  vec2 cell = floor(point);
-  return mod(cell.x + cell.y, 2.0);
-}
-
-// Soft diagonal bands, one light and one dark per unit.
-float stripes(vec2 point) {
-  return 0.5 + 0.5 * sin(2.0 * PI * (point.x + point.y));
-}
+// A spot's radius, as a share of its cell, from the smallest to the largest.
+const vec2 SPOT_RADIUS = vec2(0.15, 0.32);
+// How wide the blur at a spot's edge is, against jagged pixels.
+const float EDGE = 0.04;
+// How far the noise pushes a spot's edge in and out, so it is not a circle.
+const float WOBBLE = 0.08;
 
 // A value from 0 to 1 that looks random from cell to cell, but is the same
 // every frame.
@@ -50,32 +35,30 @@ float valueNoise(vec2 point) {
   return mix(bottom, top, blend.y);
 }
 
-// Octaves of noise, each twice as fine and half as strong as the one before.
-float fractalNoise(vec2 point) {
-  float sum = 0.0;
-  float amplitude = 0.5;
-  for (int i = 0; i < OCTAVES; i++) {
-    sum += amplitude * valueNoise(point);
-    point *= 2.0;
-    amplitude *= 0.5;
+// 1 inside a spot, 0 outside. Each cell holds one spot of its own size, set off
+// its center by its own amount; the eight neighbors are checked too, since
+// their spots can reach into this cell.
+float spots(vec2 point) {
+  vec2 cell = floor(point);
+  float wobble = WOBBLE * (valueNoise(point * 4.0) - 0.5);
+  float inside = 0.0;
+  for (int y = -1; y <= 1; y++) {
+    for (int x = -1; x <= 1; x++) {
+      vec2 neighbor = cell + vec2(float(x), float(y));
+      vec2 offset = vec2(hash(neighbor), hash(neighbor + 17.0));
+      vec2 center = neighbor + 0.25 + 0.5 * offset;
+      float radius = mix(SPOT_RADIUS.x, SPOT_RADIUS.y, hash(neighbor + 41.0));
+      float distanceOut = distance(point, center) + wobble;
+      float edge = smoothstep(radius - EDGE, radius, distanceOut);
+      inside = max(inside, 1.0 - edge);
+    }
   }
-  return sum;
-}
-
-// Bands bent by the noise into veins.
-float marble(vec2 point) {
-  return 0.5 + 0.5 * sin(PI * (point.x + TURBULENCE * fractalNoise(point)));
-}
-
-float pattern(vec2 point) {
-  if (uPattern == STRIPES) return stripes(point);
-  if (uPattern == MARBLE) return marble(point);
-  return checker(point);
+  return inside;
 }
 
 // Nothing is sampled: the color is worked out from the texture coordinate
 // alone, so it stays sharp however close the camera gets.
 void main() {
-  float amount = pattern(vTexCoord * uScale);
-  gl_FragColor = vec4(mix(uDark, uLight, amount), 1.0);
+  float spot = spots(vTexCoord * uScale);
+  gl_FragColor = vec4(mix(uLight, uDark, spot), 1.0);
 }

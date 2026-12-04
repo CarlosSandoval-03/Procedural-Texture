@@ -1,31 +1,25 @@
 import type { Vec3 } from "./core/math";
 
-// RGBA from 0 to 1. A dark gray, so neither of the pattern's colors gets lost.
+// RGBA from 0 to 1. Deep sea blue, darker than the sandy skin.
 export const BACKGROUND = {
-  red: 0.12,
-  green: 0.12,
-  blue: 0.14,
+  red: 0.04,
+  green: 0.14,
+  blue: 0.22,
   alpha: 1,
 } as const;
 
-// The two colors every pattern blends between, RGB from 0 to 1.
+// An adult zebra shark's colors, RGB from 0 to 1: dark brown spots on a sandy
+// skin.
 export const PALETTE = {
-  dark: [0.16, 0.22, 0.38],
-  light: [0.96, 0.86, 0.62],
+  dark: [0.24, 0.16, 0.1],
+  light: [0.86, 0.74, 0.52],
 } as const;
 
-// In the order the shader numbers them in uPattern.
-export const PATTERNS = ["checker", "stripes", "marble"] as const;
-export type Pattern = (typeof PATTERNS)[number];
-
-export const INITIAL_PATTERN: Pattern = "marble";
-
-// How many times the pattern repeats across a face. Whole steps keep the
-// checkerboard's cells whole where two faces meet.
+// How many cells of spots fit across a face, each holding one spot.
 export const TEXTURE_SCALE = {
-  initial: 4,
-  min: 1,
-  max: 12,
+  initial: 24,
+  min: 4,
+  max: 60,
   step: 1,
   decimals: 0,
 } as const;

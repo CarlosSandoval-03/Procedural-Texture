@@ -15,9 +15,9 @@ describe("t", () => {
   afterEach(() => initLanguage("", []));
 
   it("reads the current language", () => {
-    expect(t("texture.pattern")).toBe(en.texture.pattern);
+    expect(t("texture.scale")).toBe(en.texture.scale);
     initLanguage("?lang=es", []);
-    expect(t("texture.pattern")).toBe(es.texture.pattern);
+    expect(t("texture.scale")).toBe(es.texture.scale);
   });
 });
 

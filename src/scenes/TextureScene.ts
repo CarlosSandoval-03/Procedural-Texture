@@ -1,12 +1,5 @@
 import type p5 from "p5";
-import {
-  BACKGROUND,
-  CAMERA,
-  INITIAL_PATTERN,
-  PALETTE,
-  PATTERNS,
-  TEXTURE_SCALE,
-} from "../config";
+import { BACKGROUND, CAMERA, PALETTE, TEXTURE_SCALE } from "../config";
 import { inverseRigid, lookAt, type Mat4, perspective } from "../core/mat4";
 import { degToRad } from "../core/math";
 import type { Scene } from "../core/Scene";
@@ -16,16 +9,16 @@ import { TextureControls } from "../ui/TextureControls";
 import textureFragment from "../shaders/texture.frag?raw";
 import textureVertex from "../shaders/texture.vert?raw";
 
-// One spinning cube whose faces are painted by the shader, with no image
-// behind them, and a panel to pick the pattern and its scale. The camera and
-// the projection are this scene's own matrices, not p5's, so the shader sees
-// exactly the space it is written for.
+// One spinning cube whose faces the shader paints with a zebra shark's spots,
+// with no image behind them, and a slider for how many spots there are. The
+// camera and the projection are this scene's own matrices, not p5's, so the
+// shader sees exactly the space it is written for.
 export class TextureScene implements Scene {
   readonly #shader: p5.Shader;
   readonly #cube: Cube;
   #projection: Mat4;
-  // Only between enter() and exit(); without them the texture keeps its
-  // defaults.
+  // Only between enter() and exit(); without them the spots keep their
+  // default scale.
   #controls: TextureControls | undefined;
 
   constructor(p: p5) {
@@ -68,10 +61,6 @@ export class TextureScene implements Scene {
 
   #setTextureUniforms(): void {
     this.#shader.setUniform("uProjection", [...this.#projection]);
-    this.#shader.setUniform(
-      "uPattern",
-      this.#controls?.patternIndex ?? PATTERNS.indexOf(INITIAL_PATTERN),
-    );
     this.#shader.setUniform(
       "uScale",
       this.#controls?.scale ?? TEXTURE_SCALE.initial,
