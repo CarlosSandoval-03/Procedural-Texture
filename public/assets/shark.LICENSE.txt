@@ -1,0 +1,1 @@
+shark.obj is GreatWhiteShark.obj from CGTrader (https://www.cgtrader.com/items/2981095), under the license shown on that page. The mtllib and usemtl lines were removed, since the material file is not used.

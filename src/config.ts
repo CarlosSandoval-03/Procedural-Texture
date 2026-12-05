@@ -15,7 +15,8 @@ export const PALETTE = {
   light: [0.86, 0.74, 0.52],
 } as const;
 
-// How many cells of spots fit across a face, each holding one spot.
+// How many cells of spots fit across the model's texture coordinates, each
+// holding one spot.
 export const TEXTURE_SCALE = {
   initial: 24,
   min: 4,
@@ -24,14 +25,19 @@ export const TEXTURE_SCALE = {
   decimals: 0,
 } as const;
 
+export const SHARK = {
+  // The model's longest side, nose to tail, in world units.
+  length: 2,
+  // Radians per second about the vertical axis.
+  turnSpeed: -0.5,
+} as const;
+
+// A little above the shark, so its back shows as it turns.
 export const CAMERA = {
-  position: { x: 0, y: 0, z: 2.5 },
+  position: { x: 0, y: 0.8, z: 2.4 },
   target: { x: 0, y: 0, z: 0 },
   up: { x: 0, y: 1, z: 0 },
   fieldOfViewDegrees: 60,
   near: 0.1,
   far: 10,
 } as const satisfies Record<string, Vec3 | number>;
-
-// Radians per second about each axis.
-export const SPIN = { x: -0.4, y: -0.7 } as const;

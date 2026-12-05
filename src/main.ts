@@ -1,5 +1,6 @@
 import "./style.css";
 import p5 from "p5";
+import { loadAssets } from "./assets";
 import { initLanguage } from "./i18n";
 import { TextureScene } from "./scenes/TextureScene";
 
@@ -19,9 +20,9 @@ if (!frame) throw new Error("#scene is missing from the DOM");
 const sketch = (p: p5) => {
   let scene: TextureScene | undefined;
 
-  p.setup = () => {
+  p.setup = async () => {
     p.createCanvas(p.windowWidth, p.windowHeight, p.WEBGL);
-    scene = new TextureScene(p);
+    scene = new TextureScene(p, await loadAssets(p));
     scene.enter(p);
   };
 
