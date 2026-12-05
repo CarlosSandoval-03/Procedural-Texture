@@ -47,3 +47,8 @@ body {
   min-width: 2em;
   font-variant-numeric: tabular-nums;
 }
+
+.pattern-animal {
+  margin: 0;
+  font-size: large;
+}
